@@ -12,6 +12,28 @@ El proyecto fue desarrollado para poner en práctica conceptos de desarrollo Bac
 
 El sistema permite gestionar información de vehículos, consultar inventarios y administrar imágenes, con restricciones de acceso según el rol del usuario.
 
+## Inicio rápido con Docker
+
+1. Copia `.env.docker.example` a `.env.docker`. Configura `POSTGRES_PASSWORD` con una contraseña para tu entorno local y `SECRET_KEY` con una clave aleatoria larga. Usa `IMAGE_STORAGE=local` para probar sin Cloudinary.
+2. Arranca la aplicación desde la raíz del repositorio:
+
+   ```bash
+   docker compose --env-file .env.docker up --build -d
+   docker compose --env-file .env.docker ps
+   ```
+
+3. Cuando el servicio web esté listo, crea el primer administrador:
+
+   ```bash
+   docker compose --env-file .env.docker exec web python crear_admin.py --nombre "Admin local" --email admin@example.com
+   ```
+
+   Sustituye el correo por el de tu cuenta local. El comando pide la contraseña de forma interactiva y se detiene si ya existe un administrador.
+
+4. Abre [AutoGestor](http://127.0.0.1:8000/) e inicia sesión. Puedes explorar la API en [Swagger](http://127.0.0.1:8000/docs).
+
+Para detener los servicios conservando los volúmenes, ejecuta `docker compose --env-file .env.docker down`.
+
 ## 🚀 Funcionalidades principales
 
 - Autenticación de usuarios mediante JWT.
