@@ -167,26 +167,25 @@ El despliegue permite acceder a AutoGestor desde internet sin depender de que el
 
 ## 🧪 Pruebas automatizadas
 
-Se implementaron pruebas de seguridad con Pytest y FastAPI TestClient.
+La suite usa pytest, FastAPI TestClient y una base SQLite temporal.
 
-Actualmente se han validado los siguientes escenarios:
-
-| Escenario | Resultado |
+| Escenario | Resultado esperado |
 |---|---|
-| Consultar vehículos sin autenticación | Aprobado |
-| Crear vehículo sin autenticación | Aprobado |
-| Consultar usuarios sin autenticación | Aprobado |
-| Consultar perfil sin autenticación | Aprobado |
+| Consultar vehículos sin sesión | `401` |
+| Crear un vehículo sin sesión | `401` |
+| Consultar usuarios sin sesión | `401` |
+| Consultar el perfil sin sesión | `401` |
+| Intentar crear un vehículo con una cuenta sin rol de administrador | `403` |
+| Crear y consultar un vehículo como administrador | `201` y `200` |
 
-**Resultado de la ejecución: 4 pruebas aprobadas.**
-
-Las pruebas verifican que las rutas protegidas rechacen solicitudes sin autenticación. No representan una auditoría completa de seguridad.
-
-Para ejecutarlas:
+Para ejecutar las seis pruebas desde la raíz del repositorio:
 
 ```bash
+python -m pip install -r requirements.txt pytest httpx
 python -m pytest tests/test_seguridad.py -v
 ```
+
+[GitHub Actions](https://github.com/christomdf-oss/Autogestor/actions) ejecuta la suite en los pull requests hacia `main`. Por separado, se validó manualmente una instalación limpia con Docker Compose y PostgreSQL, desde el alta del primer administrador hasta el registro de un vehículo con imagen.
 
 ## 📚 Aprendizajes obtenidos
 
